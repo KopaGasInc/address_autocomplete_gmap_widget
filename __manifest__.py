@@ -14,7 +14,7 @@
      'author': "Dhrushil Butani",
     'maintainer': 'Dhrushil Butani',
     'category': 'Extra Tools',
-    'version': '17.0.1.1',
+    'version': '19.0.1.1',
 
     'depends': ['base','base_setup'],
 

@@ -463,9 +463,10 @@ export class AddressAutocompleteGmap extends CharField {
             );
 
             if (country && country.length > 0) {
-                // Update country_id with the found country record
+                // Odoo 19 reads a many2one value as { id, display_name }; the
+                // 17-era [id, name] pair resolves to undefined and clears the field.
                 this.props.record.update({
-                    country_id: [country[0].id, country[0].name]
+                    country_id: { id: country[0].id, display_name: country[0].name }
                 });
             } else {
                 console.warn(`Country not found for code: ${countryCode}`);
@@ -608,6 +609,7 @@ export const addressAutocompleteGmap = {
             label: _t("Latitude"),
             name: "latitude",
             type: "char",
+            isRelationalField: false,
             help: _t(
                 "Latitude Field"
             ),
@@ -616,6 +618,7 @@ export const addressAutocompleteGmap = {
             label: _t("Longitude"),
             name: "longitude",
             type: "char",
+            isRelationalField: false,
             help: _t(
                 "Longitude Field"
             ),
@@ -624,6 +627,7 @@ export const addressAutocompleteGmap = {
             label: _t("NE Latitude"),
             name: "ne_latitude",
             type: "char",
+            isRelationalField: false,
             help: _t(
                 "North-East Latitude Field"
             ),
@@ -632,6 +636,7 @@ export const addressAutocompleteGmap = {
           label: _t("NE Longitude"),
           name: "ne_longitude",
           type: "char",
+          isRelationalField: false,
           help: _t(
               "North-East Longitude Field"
           ),
@@ -640,6 +645,7 @@ export const addressAutocompleteGmap = {
             label: _t("SW Latitude"),
             name: "sw_latitude",
             type: "char",
+            isRelationalField: false,
             help: _t(
                 "South-West Latitude Field"
             ),
@@ -648,6 +654,7 @@ export const addressAutocompleteGmap = {
             label: _t("SW Longitude"),
             name: "sw_longitude",
             type: "char",
+            isRelationalField: false,
             help: _t(
                 "South-West Longitude Field"
             ),
@@ -677,7 +684,7 @@ export const addressAutocompleteGmap = {
         }
         return relatedFields;
     },
-     extractProps({ attrs, options, string }, dynamicInfo){
+     extractProps({ options }){
             return {
                     LatField : options.latitude,
                     LngField : options.longitude,
